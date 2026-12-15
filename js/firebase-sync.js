@@ -748,7 +748,7 @@ async function requestFirebaseSignOut() {
             renderLeftWorkplaceList();
             renderRightCapacityList();
         }
-        updateSaveIndicator();
+        if (typeof updateSaveIndicator === 'function') updateSaveIndicator();
         
         showToast('Boli ste úspešne odhlásení.', 'info');
         return true;
