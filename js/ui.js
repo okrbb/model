@@ -726,9 +726,9 @@ function renderAccessPanel() {
     const changePasswordBtn = document.getElementById('auth-change-password-btn');
     const openUserAdminBtn = document.getElementById('open-user-admin-btn');
     const openAuditBtn = document.getElementById('open-audit-btn');
-    const addDpBtn = document.getElementById('add-dp-btn');
+    const addDpBtn = document.getElementById('add-RP-btn');
     const resetBtn = document.getElementById('reset-model-btn');
-    const addDpReason = document.getElementById('add-dp-disabled-reason');
+    const addDpReason = document.getElementById('add-RP-disabled-reason');
     const resetReason = document.getElementById('reset-disabled-reason');
 
     if (!panel || !roleBadge || !regionBadge) return;
@@ -784,7 +784,7 @@ function renderAccessPanel() {
         addDpBtn.disabled = !canEdit;
         addDpBtn.classList.toggle('opacity-50', !canEdit);
         addDpBtn.classList.toggle('cursor-not-allowed', !canEdit);
-        addDpBtn.title = canEdit ? 'Vytvoriť nové detašované pracovisko' : 'Pridanie DP je nedostupné';
+        addDpBtn.title = canEdit ? 'Vytvoriť nový región' : 'Pridanie regiónu je nedostupné';
     }
 
     if (addDpReason) {
@@ -900,7 +900,7 @@ function updateMapBrushWarning() {
     }
 
     if (!activeWorkplaceId) {
-        warning.textContent = 'Vyberte DP v ľavom paneli, aby ste mohli priraďovať okresy.';
+        warning.textContent = 'Vyberte región v ľavom paneli, aby ste mohli priraďovať okresy.';
         warning.classList.remove('hidden');
         return;
     }
@@ -913,7 +913,7 @@ function updateMapActiveBrushIndicator() {
     if (!indicator) return;
 
     if (!activeWorkplaceId || !customWorkplaces[activeWorkplaceId]) {
-        indicator.textContent = 'Aktívne DP: Žiadne';
+        indicator.textContent = 'Aktívny región: Žiadny';
         indicator.className = 'absolute top-[8.9rem] left-4 z-[1000] map-overlay-pill text-slate-700 text-xs font-semibold px-4 py-2 pointer-events-none lg:left-[22.5rem]';
         indicator.style.backgroundColor = '';
         indicator.style.borderColor = '';
@@ -923,7 +923,7 @@ function updateMapActiveBrushIndicator() {
     }
 
     const activeWp = customWorkplaces[activeWorkplaceId];
-    indicator.textContent = `Aktívne DP: ${activeWp.name}`;
+    indicator.textContent = `Aktívny región: ${activeWp.name}`;
     indicator.className = 'absolute top-[8.9rem] left-4 z-[1000] map-overlay-pill text-white text-xs font-semibold px-4 py-2 pointer-events-none lg:left-[22.5rem]';
     indicator.style.backgroundColor = activeWp.color;
     indicator.style.borderColor = 'rgba(255,255,255,0.8)';
@@ -950,7 +950,7 @@ function updateDistrictFilterOptions() {
         : Object.values(customWorkplaces).filter(wp => wp.regionKey === currentRegionKey);
     const prevValue = districtFilterWorkplace;
 
-    select.innerHTML = '<option value="all">Všetky DP</option>';
+    select.innerHTML = '<option value="all">Všetky regióny</option>';
     workplaces
         .sort((a, b) => {
             if (currentRegionKey === 'slovakia') {
@@ -1332,7 +1332,7 @@ function submitCustomPrompt() {
     closeCustomPrompt();
 }
 
-function openAddDPPrompt() {
+function openAddRPPrompt() {
     if (!canEditCurrentRegion()) {
         showToast('Nemáte oprávnenie upravovať tento kraj.', 'warning');
         return;
@@ -1357,14 +1357,14 @@ function openAddDPPrompt() {
         }
         
         if (totalDistricts > 0 && assignedDistricts === totalDistricts) {
-            showToast('Všetky okresy v kraji sú už priradené. Nemožno vytvoriť nové DP.', 'warning');
+            showToast('Všetky okresy v kraji sú už priradené. Nemožno vytvoriť nový región.', 'warning');
             return;
         }
     }
 
     openPromptModal(
-        "Nové detašované pracovisko",
-        "Zadajte názov pre plánované spoločné pracovisko:",
+        "Nový región",
+        "Zadajte názov pre nový región:",
         'text',
         "",
         function (name) {
@@ -1378,7 +1378,7 @@ function openAddDPPrompt() {
             });
 
             if (duplicateExists) {
-                showToast('DP s rovnakým názvom v tomto kraji už existuje.', 'warning');
+                showToast('Región s rovnakým názvom v tomto kraji už existuje.', 'warning');
                 return;
             }
             
@@ -1405,11 +1405,11 @@ function openAddDPPrompt() {
             }
 
             addAuditEvent('create-dp', {
-                detail: `Vytvorené DP ${cleanedName}.`,
+                detail: `Vytvorený región ${cleanedName}.`,
                 workplaceId: id,
                 regionKey: currentRegionKey
             });
-            showToast(`DP ${cleanedName} bolo vytvorené.`, 'success');
+            showToast(`Región ${cleanedName} bol vytvorený.`, 'success');
         }
     );
 }
@@ -1429,8 +1429,8 @@ function editWorkplaceName(id) {
     if (!workplace) return;
 
     openPromptModal(
-        'Upraviť názov DP',
-        'Zadajte nový názov pre detašované pracovisko:',
+        'Upraviť názov regiónu',
+        'Zadajte nový názov regiónu:',
         'text',
         workplace.name,
         function (newName) {
@@ -1449,7 +1449,7 @@ function editWorkplaceName(id) {
             });
 
             if (duplicateExists) {
-                showToast('DP s rovnakým názvom v tomto kraji už existuje.', 'warning');
+                showToast('Región s rovnakým názvom v tomto kraji už existuje.', 'warning');
                 return;
             }
 
@@ -1463,11 +1463,11 @@ function editWorkplaceName(id) {
             }
 
             addAuditEvent('rename-dp', {
-                detail: `Premenované DP ${workplace.name} -> ${cleanedName}.`,
+                detail: `Premenovaný región ${workplace.name} -> ${cleanedName}.`,
                 workplaceId: id,
                 regionKey: currentRegionKey
             });
-            showToast(`DP bolo premenované na ${cleanedName}.`, 'success');
+            showToast(`Región bol premenovaný na ${cleanedName}.`, 'success');
         }
     );
 }
@@ -1487,8 +1487,8 @@ function removeWorkplace(id) {
     if (!workplace) return;
 
     openConfirmModal(
-        'Odstrániť detašované pracovisko',
-        `Naozaj chcete odstrániť DP ${workplace.name}? Zrušia sa aj jeho priradenia okresov.`,
+        'Odstrániť región',
+        `Naozaj chcete odstrániť región ${workplace.name}? Zrušia sa aj jeho priradenia okresov.`,
         function (confirmed) {
             if (!confirmed) return;
 
@@ -1531,11 +1531,11 @@ function removeWorkplace(id) {
             });
 
             addAuditEvent('remove-dp', {
-                detail: `Odstránené DP ${workplace.name}, dotknuté okresy: ${affectedDistricts.length}.`,
+                detail: `Odstránený región ${workplace.name}, dotknuté okresy: ${affectedDistricts.length}.`,
                 workplaceId: id,
                 regionKey: workplace.regionKey
             });
-            showToast(`DP ${workplace.name} bolo odstránené.`, 'danger');
+            showToast(`Región ${workplace.name} bol odstránený.`, 'danger');
         },
         'Odstrániť',
         'Zrušiť'
@@ -1863,7 +1863,7 @@ function updateSlovakiaWorkplaceSummaryPanel() {
         return `
             <div class="border-b border-slate-100 last:border-b-0 py-1.5">
                 <div class="grid grid-cols-[minmax(0,1.5fr)_auto_auto_auto] gap-x-3 items-center text-[11px]">
-                    <button type="button" onclick="toggleSlovakiaWorkplaceRegionDetail('${item.regionKey}')" class="text-left font-semibold text-slate-700 hover:text-slate-900 truncate" title="${expanded ? 'Skryť DP' : 'Zobraziť DP'}">
+                    <button type="button" onclick="toggleSlovakiaWorkplaceRegionDetail('${item.regionKey}')" class="text-left font-semibold text-slate-700 hover:text-slate-900 truncate" title="${expanded ? 'Skryť regióny' : 'Zobraziť regióny'}">
                         <span class="inline-block w-4 text-slate-500">${expanded ? '▾' : '▸'}</span>${item.label}
                     </button>
                     <span class="font-bold text-slate-700 text-right">${item.districtCount}</span>
@@ -2023,10 +2023,10 @@ function renderLeftWorkplaceList() {
                 </div>
             </div>
             <div class="flex items-center space-x-1 shrink-0">
-                <button onclick="event.stopPropagation(); editWorkplaceName('${wp.id}')" class="text-slate-400 hover:text-brand-500 p-1 rounded-md hover:bg-slate-100 transition-colors" title="Premenovať DP">
+                <button onclick="event.stopPropagation(); editWorkplaceName('${wp.id}')" class="text-slate-400 hover:text-brand-500 p-1 rounded-md hover:bg-slate-100 transition-colors" title="Premenovať región">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
                 </button>
-                <button onclick="event.stopPropagation(); removeWorkplace('${wp.id}')" class="text-red-500 hover:text-red-600 p-1 rounded-md hover:bg-red-50 transition-colors" title="Odstrániť DP">
+                <button onclick="event.stopPropagation(); removeWorkplace('${wp.id}')" class="text-red-500 hover:text-red-600 p-1 rounded-md hover:bg-red-50 transition-colors" title="Odstrániť región">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
                 </button>
             </div>
@@ -2302,7 +2302,7 @@ function performDistrictSearch() {
     searchResult.innerHTML = `
         <div class="flex justify-between"><span class="text-slate-600">Okres:</span><strong class="text-slate-800">${foundDistrict.name}</strong></div>
         <div class="flex justify-between"><span class="text-slate-600">Kraj:</span><strong class="text-slate-800">${regionMeta[foundRegionKey] || foundRegionKey}</strong></div>
-        <div class="flex justify-between"><span class="text-slate-600">Priradené k DP:</span><strong class="text-slate-800">${workplaceName}</strong></div>
+        <div class="flex justify-between"><span class="text-slate-600">Priradené k regiónu:</span><strong class="text-slate-800">${workplaceName}</strong></div>
         ${muniHtml}
         <div class="flex justify-between items-center mt-1 pt-1 border-t border-slate-100">
             <div>

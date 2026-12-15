@@ -667,13 +667,13 @@ function handleDistrictClick(districtName) {
         });
         if (typeof addAuditEvent === 'function') {
             addAuditEvent('district-unassign', {
-                detail: `Okres ${districtName} oRPojený od RP.`,
+                detail: `Okres ${districtName} odpojený od RP.`,
                 districtName,
                 regionKey: rKey,
                 workplaceId: currentWp
             });
         }
-        showToast(`Okres ${districtName} bol oRPojený od RP.`, 'info');
+        showToast(`Okres ${districtName} bol odpojený od RP.`, 'info');
     } else {
         setDistrictWorkplaceId(districtName, activeWorkplaceId);
         addHistoryAction({

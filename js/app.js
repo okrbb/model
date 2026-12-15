@@ -52,7 +52,7 @@ function undoLastAction() {
     if (lastAction.type === 'create-workplace') {
         delete customWorkplaces[lastAction.workplace.id];
         if (activeWorkplaceId === lastAction.workplace.id) activeWorkplaceId = null;
-        showToast(`RP ${lastAction.workplace.name} bolo odstránené (undo).`, 'danger');
+        showToast(`Región ${lastAction.workplace.name} bol odstránený (undo).`, 'danger');
     }
 
     if (lastAction.type === 'remove-workplace') {
@@ -62,7 +62,7 @@ function undoLastAction() {
                 districtData[item.regionKey][item.districtName].wpId = item.wpId;
             }
         });
-        showToast(`DP ${lastAction.workplace.name} bolo obnovené (undo).`, 'info');
+        showToast(`Región ${lastAction.workplace.name} bol obnovený (undo).`, 'info');
     }
 
     if (offlineModeActive) {
@@ -261,7 +261,7 @@ function flattenLegendGroupsToRows(groups) {
         rows.push({ kind: 'region-header', label: group.title });
 
         if (!group.entries.length) {
-            rows.push({ kind: 'empty', label: 'bez DP' });
+            rows.push({ kind: 'empty', label: 'bez regiónu' });
         } else {
             group.entries.forEach((entry) => rows.push({ kind: 'entry', entry }));
         }
@@ -281,7 +281,7 @@ function composeExportCanvasWithLegend(mapCanvas, exportWhole) {
         const regionGroup = groups[0] || { entries: [] };
         const rows = regionGroup.entries.length
             ? regionGroup.entries.map((entry) => ({ kind: 'entry', entry }))
-            : [{ kind: 'empty', label: 'bez DP' }];
+            : [{ kind: 'empty', label: 'bez regiónu' }];
         const titleHeight = 44;
         const headerHeight = 22;
         const verticalPadding = 18;
@@ -321,7 +321,7 @@ function composeExportCanvasWithLegend(mapCanvas, exportWhole) {
 
         ctx.fillStyle = '#475569';
         ctx.font = '800 20px Inter, sans-serif';
-        ctx.fillText(`LEGENDA DP - ${scopeLabel}`, baseX, y);
+        ctx.fillText(`LEGENDA REGIÓNOV - ${scopeLabel}`, baseX, y);
         y += titleHeight;
 
         ctx.fillStyle = '#64748b';
@@ -330,7 +330,7 @@ function composeExportCanvasWithLegend(mapCanvas, exportWhole) {
             const colX = baseX + (col * (columnWidth + columnGap));
             const obceX = colX + columnWidth - obceRightInset;
             const fteX = obceX - fteObceGap;
-            ctx.fillText('DP', colX, y);
+            ctx.fillText('REGIÓN', colX, y);
             ctx.fillText('FTE', fteX, y);
             ctx.fillText('OBCE', obceX, y);
         }
@@ -374,7 +374,7 @@ function composeExportCanvasWithLegend(mapCanvas, exportWhole) {
             if (rowData.kind === 'empty') {
                 ctx.fillStyle = '#64748b';
                 ctx.font = '600 17px Inter, sans-serif';
-                ctx.fillText('bez DP', colX, rowY);
+                ctx.fillText('bez regiónu', colX, rowY);
                 virtualRow += 1;
                 return;
             }
@@ -505,7 +505,7 @@ function composeExportCanvasWithLegend(mapCanvas, exportWhole) {
                 const colX = cardX + cardInnerPaddingX + (c * (innerColWidth + innerColumnGap));
                 const obceX = colX + innerColWidth - 52;
                 const fteX = obceX - 46;
-                ctx.fillText('DP', colX, headerY);
+                ctx.fillText('REGIÓN', colX, headerY);
                 ctx.fillText('FTE', fteX, headerY);
                 ctx.fillText('OBCE', obceX, headerY);
             }
@@ -514,7 +514,7 @@ function composeExportCanvasWithLegend(mapCanvas, exportWhole) {
             ctx.font = `600 ${bodyFontPx}px Inter, sans-serif`;
             if (!group.entries.length) {
                 ctx.fillStyle = '#64748b';
-                ctx.fillText('bez DP', cardX + cardInnerPaddingX, bodyStartY + effectiveRowHeight);
+                ctx.fillText('bez regiónu', cardX + cardInnerPaddingX, bodyStartY + effectiveRowHeight);
                 return;
             }
 
@@ -542,8 +542,8 @@ function composeExportCanvasWithLegend(mapCanvas, exportWhole) {
         });
     };
 
-    drawPanel(leftPanelX, 'LEGENDA DP - ZÁPAD/STRED', leftGroups);
-    drawPanel(rightPanelX, 'LEGENDA DP - STRED/VÝCHOD', rightGroups);
+    drawPanel(leftPanelX, 'LEGENDA REGIÓNOV - ZÁPAD/STRED', leftGroups);
+    drawPanel(rightPanelX, 'LEGENDA REGIÓNOV - STRED/VÝCHOD', rightGroups);
 
     ctx.textAlign = 'left';
     return outCanvas;
@@ -820,7 +820,7 @@ window.onload = async function () {
                     } else if (typeof scheduleRegionSave === 'function') {
                         repair.touchedRegions.forEach((regionKey) => scheduleRegionSave(regionKey));
                     }
-                    showToast(`Jednorazový repair farieb dokončený (${repair.changedCount} DP).`, 'info');
+                    showToast(`Jednorazový repair farieb dokončený (${repair.changedCount} regiónov).`, 'info');
                 }
 
                 try {
